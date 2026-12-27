@@ -128,5 +128,6 @@ Tests
 colcon test --packages-select unitree_bringup && colcon test-result --verbose
 ```
 
-They evaluate `real.launch.py` and `mujoco.launch.py` for every robot and start no process, so they are harmless on a
+They evaluate `real.launch.py` and `mujoco.launch.py` for every robot, and the G1 and the Go1 walk in MuJoCo. Without
+`ros-jazzy-mujoco-vendor` the walks are skipped. The tests command nothing outside themselves, so they are harmless on a
 robot.
