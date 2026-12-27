@@ -5,12 +5,15 @@
     <description>Unitree robot bringup files</description>
     <maintainer email="liaoqiayuan@gmail.com">Qiayuan Liao</maintainer>
     <license>BSD</license>
-    <author email="liaoqiayuan@gmail.com">Qiayuan Liao</author>
 
     <buildtool_depend>ament_cmake</buildtool_depend>
 
-    <depend>legged_bringup</depend>
-    <exec_depend>unitree_description</exec_depend>
+    <depend version_gte="4.0.0">legged_bringup</depend>
+    <exec_depend version_gte="4.0.0">legged_rl_controllers</exec_depend>
+    <exec_depend version_gte="1.5.0">unitree_description</exec_depend>
+    <!-- mujoco.launch.py also needs mujoco_sim_ros2 and mujoco_ros2_control, which rosdep on a robot does not know -->
+
+    <test_depend>ament_cmake_pytest</test_depend>
 
     <export>
         <build_type>ament_cmake</build_type>
